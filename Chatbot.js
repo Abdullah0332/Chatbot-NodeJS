@@ -5,10 +5,10 @@ var app=express();
 app.use(bodyparser.urlencoded({extended:false}));
 app.use(bodyparser.json());
 app.listen(8080);
-const token="EAAi3JWh5GsoBAC62A49ZATq4ZBy7GbYAzRBSPdJ9cXwIEvSURF2jQFGcTVrlE5HfSfySbtygO1bgQDp6UZAZAWG2uqro57KFZCgrLpSyxmphC2DSWnMzGoSKo8jh3Txo3RZCMewA1F0AER83iLmT4yey0CHylJuoXlutQutoDMEIqZCRyuI6v7x"
+const token=process.env.FB_PAGE_ACCESS_TOKEN
 app.get('/webhook',function(req,res){
     console.log(req.query);
-    if(req.query['hub.verify_token']=='try')
+    if(process.env.FB_VERIFY_TOKEN && req.query['hub.verify_token']==process.env.FB_VERIFY_TOKEN)
     {
         res.send(req.query['hub.challenge']);
     }
